@@ -24,3 +24,5 @@ flowchart TD
 ```
 
 Feedback returns to the nearest decision layer that caused the issue instead of restarting the full song. Only Star-count feedback returns to WHEN. Ordinary HARD conflicts retry WHERE first; repeated failure at the same tick permits a new WHAT decision.
+
+Dynamic hand capacity is a project HARD rule. Before candidate generation, Hold, Slide, Tap, and Touch occupancy are combined. When both hands are occupied, only Touches covered by the active Slide hand remain eligible. Other established HARD rules are likewise applied as early masks where possible; SOFT only lowers candidate priority and does not inherit MaiMuriDX's raw taxonomy.
