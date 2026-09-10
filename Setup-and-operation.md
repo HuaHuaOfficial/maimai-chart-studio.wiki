@@ -1,10 +1,22 @@
 # Setup and operation
 
-1. Use Windows, an NVIDIA GPU, and a CUDA-enabled PyTorch build.
+1. Use Windows 10/11, an NVIDIA GPU, a CUDA-enabled PyTorch build compatible with the driver, and Python 3.11 or newer.
 2. Run `pip install -r requirements.txt`.
-3. Install FFmpeg separately and add `ffmpeg.exe` to PATH.
-4. Double-click `启动生成器.pyw`.
+3. Double-click `启动生成器.pyw`.
 
-MajdataViewX is optional and is not bundled. Place it at `tools/MajdataViewX-v6.2.0` to use it from the Preview button; otherwise the built-in preview is used.
+FFmpeg is bundled with 1.1.0 at `tools/ffmpeg/ffmpeg.exe`, so no separate installation or `PATH` setup is normally required. A system FFmpeg remains only as a compatibility fallback.
 
-The UI may show primary generation, Star quota completion, and local feedback recovery. Only `全谱通过` indicates a complete whole-chart permit.
+The Studio accepts audio, cover art, and BGA by file picker or drag-and-drop. Choosing new audio clears the previous cover and BGA while keeping the new audio filename as the default title. Song ID may be allocated automatically or supplied manually.
+
+Browser audio playback does not use the source file directly. The runtime creates a **320 kbps MP3 cache** keyed by source path, size, and modification time. The same cached file is reused as the final `track.mp3`, avoiding a second transcode.
+
+BGA preview does not transcode the full video. Bundled FFmpeg extracts a static JPEG preview frame while the original MP4 remains unchanged and is written as `pv.mp4` when the chart is published.
+
+MiaCode and MajdataViewX are optional independent preview tools:
+
+```text
+tools/MiaCode-v1.0.0-win64/MiaCode.exe
+tools/MajdataViewX-v6.2.0/MajdataEdit-Neo.exe
+```
+
+Running jobs can be cancelled. Incomplete charts are not published. Final files are written only after complete CUDA Harness ACCEPT, a bound permit, and an identity-preserving Simai round trip.

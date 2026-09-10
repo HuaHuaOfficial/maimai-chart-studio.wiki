@@ -1,8 +1,19 @@
-# maimai Chart Generator Wiki
+# maimai Chart Studio Wiki
 
 English Home | [中文首页](Home)
 
-This project generates maimai DX Simai charts from music audio, BPM, game version, and target difficulty constants. The generator proposes charts, while the shared CUDA Harness checks candidates and complete charts. Publication requires a complete permit and an identity-preserving Simai round trip.
+The current public release is **1.1.0**. The project generates maimai DX Simai charts from music audio, BPM, game version, and target difficulty constants. The generator proposes charts while the CUDA Harness validates candidates and complete charts; publication requires a complete permit and an identity-preserving Simai round trip.
+
+Highlights in 1.1.0:
+
+- BASIC / ADVANCED use lightweight V4 combined sampling; EXPERT / MASTER / Re:MASTER use joint WHAT + relational WHERE.
+- `no allowed factor ids` enters bounded resume sampling instead of terminating the job.
+- Automatic song IDs use a cross-process lock so concurrent Studio instances cannot allocate the same ID.
+- Choosing new audio clears the previous cover/BGA; fixed-size asset drop zones support local import, clear, and preview.
+- BGA preview uses a static frame extracted by FFmpeg instead of asking the browser to decode the original video.
+- Audio preview uses a normalized 320 kbps MP3 cache; final `track.mp3` reuses the same cache without a second transcode.
+- FFmpeg is bundled with the release; MiaCode and MajdataViewX remain separate external preview actions.
+- WHEN applies boundary calibration for anomalously empty opening bars and genuine end fades while leaving interior sections model-driven.
 
 ## Navigation
 
