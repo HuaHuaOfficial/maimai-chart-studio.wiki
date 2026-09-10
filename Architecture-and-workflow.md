@@ -23,7 +23,7 @@ WHEN uses local audio activity only at song boundaries. If the opening bar is si
 
 WHAT decides event families and configurations; WHERE decides lanes, Touch regions, Slide routes, and geometry. Legality signals should not suppress an event family merely because another family is safer; the Harness rejects illegal realizations rather than rewarding specific aesthetic patterns.
 
-If candidate sampling reaches `no allowed factor ids`, the job enters bounded resume sampling instead of terminating. Repeated failures return to the nearest causal decision layer while reusing safe prefixes and cached model context whenever possible.
+If candidate sampling reaches `no allowed factor ids`, the job enters bounded resume sampling instead of terminating. Each outer resume starts a fresh per-tick candidate episode while the difficulty-session total candidate budget keeps accumulating, so a saturated hotspot cannot poison later recovery and the search remains globally bounded. Repeated failures return to the nearest causal decision layer while reusing safe prefixes and cached model context whenever possible.
 
 The media pipeline is separate from model conditioning. Original audio remains the source for BPM, MERT, and generation. Studio playback uses a normalized 320 kbps MP3 cache, and publication reuses the same file as `track.mp3`. BGA preview extracts only a static frame; the original MP4 is not transcoded for preview.
 

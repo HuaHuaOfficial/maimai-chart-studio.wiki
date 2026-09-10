@@ -7,7 +7,7 @@
 - Wrong BGA thumbnail: remove the corresponding cache under `logs/studio_previews` and select the video again. The original BGA is never modified.
 - Cover/BGA cleared after choosing new audio: this is intentional to prevent assets from a previous song from leaking into a new request.
 - Automatic song IDs are protected by a cross-process lock so concurrent Studio instances do not receive the same generated ID.
-- `no allowed factor ids` enters bounded resume sampling. If the bounded recovery still fails, inspect the full generation log rather than retrying indefinitely.
+- `no allowed factor ids` / `budget_exhausted`: outer resume refreshes the local per-tick candidate episode while preserving the global session candidate cap. A hotspot reaching its 64-candidate local limit should no longer disable every later recovery round.
 - Startup issues: inspect `logs/startup_status.json` and the Studio logs.
 - Generation issues: preserve the request JSON, logs, and any created output directory for reproducibility.
 - Only charts with complete CUDA Harness ACCEPT, a matching permit, and an identity-preserving Simai round trip are published; SOFT findings alone are not publication failures.
