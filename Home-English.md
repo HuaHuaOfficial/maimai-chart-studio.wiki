@@ -10,10 +10,11 @@ Highlights in 1.1.0:
 - `no allowed factor ids` enters bounded resume sampling instead of terminating the job.
 - Automatic song IDs use a cross-process lock so concurrent Studio instances cannot allocate the same ID.
 - Choosing new audio clears the previous cover/BGA; fixed-size asset drop zones support local import, clear, and preview.
-- BGA preview uses a static frame extracted by FFmpeg instead of asking the browser to decode the original video.
+- BGA preview uses a static FFmpeg frame. A video with audio can be imported once as both music and BGA, then published as a true 320 kbps `track.mp3` plus video-only `pv.mp4`.
 - Audio preview uses a normalized 320 kbps MP3 cache; final `track.mp3` reuses the same cache without a second transcode.
 - FFmpeg is bundled with the release; MiaCode and MajdataViewX remain separate external preview actions.
 - WHEN applies boundary calibration for anomalously empty opening bars and genuine end fades while leaving interior sections model-driven.
+- MaiMuriDX same-pad Hold/Tap/Touch overlap boundaries are masked during candidate sampling; resume freezes validated prefixes and reuses cached context instead of re-forwarding most of a chart.
 
 ## Navigation
 

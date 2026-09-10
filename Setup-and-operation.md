@@ -6,7 +6,7 @@
 
 FFmpeg is bundled with 1.1.0 at `tools/ffmpeg/ffmpeg.exe`, so no separate installation or `PATH` setup is normally required. A system FFmpeg remains only as a compatibility fallback.
 
-The Studio accepts audio, cover art, and BGA by file picker or drag-and-drop. Choosing new audio clears the previous cover and BGA while keeping the new audio filename as the default title. Song ID may be allocated automatically or supplied manually.
+The Studio accepts audio, video, cover art, and BGA by file picker or drag-and-drop. A video with audio can be imported once as both music and BGA; choosing ordinary new audio still clears the previous cover and BGA. The new media filename remains the default title. Song ID may be allocated automatically or supplied manually.
 
 Browser audio playback does not use the source file directly. The runtime creates a **320 kbps MP3 cache** keyed by source path, size, and modification time. The same cached file is reused as the final `track.mp3`, avoiding a second transcode.
 

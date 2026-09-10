@@ -10,10 +10,11 @@
 - `no allowed factor ids` 不再直接失败，而进入有界 resume 重采样。
 - 自动歌曲 ID 使用跨进程锁，多 Studio 实例不会重复分配。
 - 新音频会清空上一首的封面与 BGA；素材支持固定尺寸拖放区、清空与本地预览。
-- BGA 预览改为 FFmpeg 提取静态帧，不再依赖浏览器直接解码原视频。
+- BGA 预览改为 FFmpeg 提取静态帧；带音轨 MP4 可一次作为音乐与 BGA 导入，发布时拆成真实 320 kbps `track.mp3` 与仅视频流 `pv.mp4`。
 - 音频试听统一使用 320 kbps MP3 缓存代理；最终 `track.mp3` 复用同一缓存，避免重复转码。
 - FFmpeg 已随发布包内置；MiaCode 与 MajdataViewX 作为两个独立外部预览入口。
 - WHEN 对首小节异常空白和真实尾部 fade 增加边界校准，中间段仍由模型决定。
+- MaiMuriDX 的同 pad Hold/Tap/Touch 叠键边界已前移到候选采样；resume 冻结已验证前缀并复用缓存，不再无谓重算大半首。
 
 ## 导航
 
